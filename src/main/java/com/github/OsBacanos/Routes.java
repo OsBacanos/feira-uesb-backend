@@ -2,15 +2,17 @@ package com.github.OsBacanos;
 
 import static io.javalin.apibuilder.ApiBuilder.*;
 
+import com.github.OsBacanos.controller.AuthController;
 import com.github.OsBacanos.controller.FeiranteController;
 
 public class Routes {
 
     public static void configure() {
+        AuthController authController = new AuthController();
         FeiranteController feiranteController = new FeiranteController();
 
         path("/api/v1", () -> {
-            post("/auth/login", ctx -> ctx.result("Post: auth/login"));
+            post("/auth/login", authController::login);
 
             path("/feirantes", () -> {
                 get(feiranteController::listar);
