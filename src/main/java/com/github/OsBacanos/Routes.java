@@ -14,6 +14,7 @@ public class Routes {
         EdicaoFeiraController edicaoFeiraController =
             new EdicaoFeiraController();
         CategoriaController categoriaController = new CategoriaController();
+        BarracaController barracaController = new BarracaController();
 
         path("/api/v1", () -> {
             post("/auth/login", authController::login);
@@ -52,19 +53,17 @@ public class Routes {
             });
 
             path("/barracas", () -> {
-                get(ctx -> ctx.result("Get: barracas"));
-                post(ctx -> ctx.result("Post: barracas"));
-                get("/{id}", ctx -> ctx.result("Get: barracas/{id}"));
+                get(barracaController::listar);
+                post(barracaController::criar);
+                get("/{id}", barracaController::buscarPorId);
                 get("/{id}/produtos", ctx ->
                     ctx.result("Get: barracas/{id}/produtos")
                 );
                 post("/{id}/produtos", ctx ->
                     ctx.result("Post: barracas/{id}/produtos")
                 );
-                put("/{id}", ctx -> ctx.result("Put: barracas/{id}"));
-                patch("/{id}/status", ctx ->
-                    ctx.result("Patch: barracas/{id}/status")
-                );
+                put("/{id}", barracaController::atualizar);
+                patch("/{id}/status", barracaController::atualizarStatus);
             });
 
             path("/produtos", () -> {
