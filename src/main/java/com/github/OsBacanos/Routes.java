@@ -11,6 +11,8 @@ public class Routes {
         FeiranteController feiranteController = new FeiranteController();
         OrganizadorController organizadorController =
             new OrganizadorController();
+        EdicaoFeiraController edicaoFeiraController =
+            new EdicaoFeiraController();
 
         path("/api/v1", () -> {
             post("/auth/login", authController::login);
@@ -33,13 +35,13 @@ public class Routes {
             });
 
             path("/edicoes-feira", () -> {
-                get(ctx -> ctx.result("Get: edicoes-feira"));
-                post(ctx -> ctx.result("Post: edicoes-feira"));
-                get("/{id}", ctx -> ctx.result("Get: edicoes-feira/{id}"));
+                get(edicaoFeiraController::listar);
+                post(edicaoFeiraController::criar);
+                get("/{id}", edicaoFeiraController::buscarPorId);
                 get("/{id}/barracas", ctx ->
                     ctx.result("Get: edicoes-feira/{id}/barracas")
                 );
-                put("/{id}", ctx -> ctx.result("Put: edicoes-feira/{id}"));
+                put("/{id}", edicaoFeiraController::atualizar);
             });
 
             path("/categorias", () -> {
