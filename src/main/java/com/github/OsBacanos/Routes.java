@@ -2,14 +2,15 @@ package com.github.OsBacanos;
 
 import static io.javalin.apibuilder.ApiBuilder.*;
 
-import com.github.OsBacanos.controller.AuthController;
-import com.github.OsBacanos.controller.FeiranteController;
+import com.github.OsBacanos.controller.*;
 
 public class Routes {
 
     public static void configure() {
         AuthController authController = new AuthController();
         FeiranteController feiranteController = new FeiranteController();
+        OrganizadorController organizadorController =
+            new OrganizadorController();
 
         path("/api/v1", () -> {
             post("/auth/login", authController::login);
@@ -25,10 +26,10 @@ public class Routes {
             });
 
             path("/organizadores", () -> {
-                get(ctx -> ctx.result("Get: organizadores"));
-                post(ctx -> ctx.result("Post: organizadores"));
-                get("/{id}", ctx -> ctx.result("Get: organizadores/{id}"));
-                put("/{id}", ctx -> ctx.result("Put: organizadores/{id}"));
+                get(organizadorController::listar);
+                post(organizadorController::criar);
+                get("/{id}", organizadorController::buscarPorId);
+                put("/{id}", organizadorController::atualizar);
             });
 
             path("/edicoes-feira", () -> {
