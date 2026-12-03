@@ -55,4 +55,22 @@ public class BarracaController {
 
         ctx.json(response);
     }
+
+    public void listarPorFeiranteId(Context ctx) {
+        String feiranteId = ctx.pathParam("id");
+
+        // TODO: Call service: listarBarracasPorFeiranteId(feiranteId)
+        List<BarracaDTO.Response> response = new ArrayList<>();
+
+        ctx.json(response);
+    }
+
+    public void listarPorEdicaoId(Context ctx) {
+        String edicaoId = ctx.pathParam("id");
+
+        // TODO: Call service: listarBarracasPorEdicaoId(edicaoId)
+        List<BarracaDTO.Response> response = new ArrayList<>();
+
+        ctx.json(response);
+    }
 }

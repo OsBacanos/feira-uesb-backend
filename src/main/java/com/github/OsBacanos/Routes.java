@@ -25,9 +25,7 @@ public class Routes {
                 get(feiranteController::listar);
                 post(feiranteController::criar);
                 get("/{id}", feiranteController::buscarPorId);
-                get("/{id}/barracas", ctx ->
-                    ctx.result("Get: feirantes/{id}/barracas")
-                );
+                get("/{id}/barracas", barracaController::listarPorFeiranteId);
                 put("/{id}", feiranteController::atualizar);
             });
 
@@ -42,9 +40,7 @@ public class Routes {
                 get(edicaoFeiraController::listar);
                 post(edicaoFeiraController::criar);
                 get("/{id}", edicaoFeiraController::buscarPorId);
-                get("/{id}/barracas", ctx ->
-                    ctx.result("Get: edicoes-feira/{id}/barracas")
-                );
+                get("/{id}/barracas", barracaController::listarPorEdicaoId);
                 put("/{id}", edicaoFeiraController::atualizar);
             });
 
