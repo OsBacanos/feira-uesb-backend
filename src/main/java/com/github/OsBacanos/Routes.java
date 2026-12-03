@@ -16,6 +16,7 @@ public class Routes {
         CategoriaController categoriaController = new CategoriaController();
         BarracaController barracaController = new BarracaController();
         ProdutoController produtoController = new ProdutoController();
+        ReservaController reservaController = new ReservaController();
 
         path("/api/v1", () -> {
             post("/auth/login", authController::login);
@@ -71,21 +72,16 @@ public class Routes {
             });
 
             path("/reservas", () -> {
-                get(ctx -> ctx.result("Get: reservas"));
-                post(ctx -> ctx.result("Post: reservas"));
-                get("/{id}", ctx -> ctx.result("Get: reservas/{id}"));
-                patch("/{id}/confirmar-pagamento", ctx ->
-                    ctx.result("Patch: reservas/{id}/confirmar-pagamento")
+                get(reservaController::listar);
+                post(reservaController::criar);
+                get("/{id}", reservaController::buscarPorId);
+                patch(
+                    "/{id}/confirmar-pagamento",
+                    reservaController::confirmacaoPagamento
                 );
-                patch("/{id}/retirar", ctx ->
-                    ctx.result("Patch: reservas/{id}/retirar")
-                );
-                patch("/{id}/cancelar", ctx ->
-                    ctx.result("Patch: reservas/{id}/cancelar")
-                );
+                patch("/{id}/retirar", reservaController::retirada);
+                patch("/{id}/cancelar", reservaController::cancelamento);
             });
-
-            get("/logs-auditoria", ctx -> ctx.result("Get: logs-auditoria"));
         });
     }
 }
