@@ -13,6 +13,7 @@ public class Routes {
             new OrganizadorController();
         EdicaoFeiraController edicaoFeiraController =
             new EdicaoFeiraController();
+        CategoriaController categoriaController = new CategoriaController();
 
         path("/api/v1", () -> {
             post("/auth/login", authController::login);
@@ -45,9 +46,9 @@ public class Routes {
             });
 
             path("/categorias", () -> {
-                get(ctx -> ctx.result("Get: categorias"));
-                post(ctx -> ctx.result("Post: categorias"));
-                patch("/{id}", ctx -> ctx.result("Patch: categorias/{id}"));
+                get(categoriaController::listar);
+                post(categoriaController::criar);
+                patch("/{id}", categoriaController::atualizar);
             });
 
             path("/barracas", () -> {
