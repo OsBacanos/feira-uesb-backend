@@ -1,37 +1,35 @@
 package com.github.OsBacanos.dto;
 
-import java.time.Instant;
+import java.math.BigDecimal;
+import java.time.OffsetDateTime;
+import java.util.UUID;
 
 public interface ReservaDTO {
-    public record CreateRequest(
-        String produtoId,
-        String nomeConsumidor,
+    record CreateRequest(
+        String produtoId, 
+        String nomeConsumidor, 
         String emailConsumidor,
-        Integer quantidade,
-        Double valor,
-        StatusReserva status
+        Integer quantidade
     ) {}
 
-    public record Response(
-        String reservaId,
-        String produtoId,
-        String nomeConsumidor,
-        String emailConsumidor,
-        Integer quantidade,
-        Double valor,
-        StatusReserva status,
-        Instant criadoEm,
-        Instant expiraEm,
+    record Response(
+        UUID reservaId, 
+        UUID produtoId, 
+        int quantidade, 
+        BigDecimal valor,
+        Status status, 
+        OffsetDateTime criadaEm, 
+        OffsetDateTime expiraEm, 
         String codigoRetirada,
-        Instant retiradaEm,
+        OffsetDateTime retiradaEm, 
         String idTransacaoPix
     ) {}
-}
 
-enum StatusReserva {
-    PENDENTE,
-    PAGA,
-    RETIRADA,
-    CANCELADA,
-    EXPIRADA,
+    enum Status {
+        PENDENTE,
+        PAGA,
+        RETIRADA,
+        CANCELADA,
+        EXPIRADA
+    }
 }
