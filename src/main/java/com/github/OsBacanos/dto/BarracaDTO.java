@@ -23,10 +23,15 @@ public interface BarracaDTO {
         StatusBarraca status,
         String motivoRegeicao
     ) {}
-}
 
-enum StatusBarraca {
-    PENDENTE,
-    APROVADA,
-    REJEITADA,
+    public record StatusRequest(
+        StatusBarraca status, 
+        String motivoRejeicao
+    ) {}
+
+    enum StatusBarraca {
+        PENDENTE,
+        APROVADA,
+        REJEITADA
+    }
 }
