@@ -13,7 +13,7 @@ public class Routes {
         Database db = Database.fromEnvironment();
         AuthService authService = new AuthService(db);
         AuthMiddleware authMiddleware = new AuthMiddleware(authService);
-        AuthController authController = new AuthController(db);
+        AuthController authController = new AuthController(authService);
         FeiranteController feiranteController = new FeiranteController();
         OrganizadorController organizadorController =
             new OrganizadorController();

@@ -1,7 +1,6 @@
 package com.github.OsBacanos.controller;
 
 import com.github.OsBacanos.dto.AuthDTO;
-import com.github.OsBacanos.repository.Database;
 import com.github.OsBacanos.service.AuthService;
 import com.github.OsBacanos.service.RegraDeNegocio;
 import io.javalin.http.Context;
@@ -11,8 +10,8 @@ public class AuthController {
 
     private AuthService authService;
 
-    public AuthController(Database db) {
-        this.authService = new AuthService(db);
+    public AuthController(AuthService authService) {
+        this.authService = authService;
     }
 
     public void login(Context ctx) {
