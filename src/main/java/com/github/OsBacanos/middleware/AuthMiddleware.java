@@ -51,5 +51,6 @@ public class AuthMiddleware implements Handler {
         }
 
         ctx.attribute("usuarioId", jwt.getSubject());
+        ctx.attribute("usuarioRole", userRole.toString());
     }
 }
