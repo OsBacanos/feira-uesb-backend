@@ -4,6 +4,7 @@ import static io.javalin.apibuilder.ApiBuilder.*;
 
 import com.github.OsBacanos.controller.*;
 import com.github.OsBacanos.middleware.AuthMiddleware;
+import com.github.OsBacanos.middleware.Role;
 import com.github.OsBacanos.repository.Database;
 import com.github.OsBacanos.service.AuthService;
 
@@ -27,63 +28,99 @@ public class Routes {
         path("/api/v1", () -> {
             beforeMatched(authMiddleware);
 
-            post("/auth/login", authController::login);
+            post("/auth/login", authController::login, Role.PUBLICO);
 
             path("/feirantes", () -> {
-                get(feiranteController::listar);
-                post(feiranteController::criar);
+                get(feiranteController::listar, Role.ORGANIZADOR);
+                post(feiranteController::criar, Role.PUBLICO);
                 get("/{id}", feiranteController::buscarPorId);
                 get("/{id}/barracas", barracaController::listarPorFeiranteId);
-                put("/{id}", feiranteController::atualizar);
+                put("/{id}", feiranteController::atualizar, Role.FEIRANTE);
             });
 
             path("/organizadores", () -> {
-                get(organizadorController::listar);
-                post(organizadorController::criar);
-                get("/{id}", organizadorController::buscarPorId);
-                put("/{id}", organizadorController::atualizar);
+                get(organizadorController::listar, Role.ORGANIZADOR);
+                post(organizadorController::criar, Role.ORGANIZADOR);
+                get(
+                    "/{id}",
+                    organizadorController::buscarPorId,
+                    Role.ORGANIZADOR
+                );
+                put(
+                    "/{id}",
+                    organizadorController::atualizar,
+                    Role.ORGANIZADOR
+                );
             });
 
             path("/edicoes-feira", () -> {
-                get(edicaoFeiraController::listar);
-                post(edicaoFeiraController::criar);
-                get("/{id}", edicaoFeiraController::buscarPorId);
-                get("/{id}/barracas", barracaController::listarPorEdicaoId);
-                put("/{id}", edicaoFeiraController::atualizar);
+                get(edicaoFeiraController::listar, Role.PUBLICO);
+                post(edicaoFeiraController::criar, Role.ORGANIZADOR);
+                get("/{id}", edicaoFeiraController::buscarPorId, Role.PUBLICO);
+                get(
+                    "/{id}/barracas",
+                    barracaController::listarPorEdicaoId,
+                    Role.PUBLICO
+                );
+                put(
+                    "/{id}",
+                    edicaoFeiraController::atualizar,
+                    Role.ORGANIZADOR
+                );
             });
 
             path("/categorias", () -> {
-                get(categoriaController::listar);
-                post(categoriaController::criar);
-                patch("/{id}", categoriaController::atualizar);
+                get(categoriaController::listar, Role.PUBLICO);
+                post(categoriaController::criar, Role.ORGANIZADOR);
+                patch(
+                    "/{id}",
+                    categoriaController::atualizar,
+                    Role.ORGANIZADOR
+                );
             });
 
             path("/barracas", () -> {
-                get(barracaController::listar);
-                post(barracaController::criar);
-                get("/{id}", barracaController::buscarPorId);
-                get("/{id}/produtos", produtoController::listarPorBarracaId);
-                post("/{id}/produtos", produtoController::criar);
-                put("/{id}", barracaController::atualizar);
-                patch("/{id}/status", barracaController::atualizarStatus);
+                get(barracaController::listar, Role.PUBLICO);
+                post(barracaController::criar, Role.FEIRANTE);
+                get("/{id}", barracaController::buscarPorId, Role.PUBLICO);
+                get(
+                    "/{id}/produtos",
+                    produtoController::listarPorBarracaId,
+                    Role.PUBLICO
+                );
+                post("/{id}/produtos", produtoController::criar, Role.FEIRANTE);
+                put("/{id}", barracaController::atualizar, Role.FEIRANTE);
+                patch(
+                    "/{id}/status",
+                    barracaController::atualizarStatus,
+                    Role.ORGANIZADOR
+                );
             });
 
             path("/produtos", () -> {
-                get(produtoController::listar);
-                get("/{id}", produtoController::buscarPorId);
-                put("/{id}", produtoController::atualizar);
-                patch("/{id}/ativo", produtoController::atualizarAtivo);
+                get(produtoController::listar, Role.PUBLICO);
+                get("/{id}", produtoController::buscarPorId, Role.PUBLICO);
+                put("/{id}", produtoController::atualizar, Role.FEIRANTE);
+                patch(
+                    "/{id}/ativo",
+                    produtoController::atualizarAtivo,
+                    Role.FEIRANTE
+                );
             });
 
             path("/reservas", () -> {
                 get(reservaController::listar);
-                post(reservaController::criar);
+                post(reservaController::criar, Role.PUBLICO);
                 get("/{id}", reservaController::buscarPorId);
                 patch(
                     "/{id}/confirmar-pagamento",
                     reservaController::confirmacaoPagamento
                 );
-                patch("/{id}/retirar", reservaController::retirada);
+                patch(
+                    "/{id}/retirar",
+                    reservaController::retirada,
+                    Role.FEIRANTE
+                );
                 patch("/{id}/cancelar", reservaController::cancelamento);
             });
         });
