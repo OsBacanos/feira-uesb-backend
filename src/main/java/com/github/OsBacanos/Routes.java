@@ -3,11 +3,14 @@ package com.github.OsBacanos;
 import static io.javalin.apibuilder.ApiBuilder.*;
 
 import com.github.OsBacanos.controller.*;
+import com.github.OsBacanos.repository.Database;
 
 public class Routes {
 
     public static void configure() {
-        AuthController authController = new AuthController();
+        Database db = Database.fromEnvironment();
+
+        AuthController authController = new AuthController(db);
         FeiranteController feiranteController = new FeiranteController();
         OrganizadorController organizadorController =
             new OrganizadorController();
