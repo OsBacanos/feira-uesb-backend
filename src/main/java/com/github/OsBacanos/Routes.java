@@ -3,13 +3,16 @@ package com.github.OsBacanos;
 import static io.javalin.apibuilder.ApiBuilder.*;
 
 import com.github.OsBacanos.controller.*;
+import com.github.OsBacanos.middleware.AuthMiddleware;
 import com.github.OsBacanos.repository.Database;
+import com.github.OsBacanos.service.AuthService;
 
 public class Routes {
 
     public static void configure() {
         Database db = Database.fromEnvironment();
-
+        AuthService authService = new AuthService(db);
+        AuthMiddleware authMiddleware = new AuthMiddleware(authService);
         AuthController authController = new AuthController(db);
         FeiranteController feiranteController = new FeiranteController();
         OrganizadorController organizadorController =
@@ -22,6 +25,8 @@ public class Routes {
         ReservaController reservaController = new ReservaController();
 
         path("/api/v1", () -> {
+            beforeMatched(authMiddleware);
+
             post("/auth/login", authController::login);
 
             path("/feirantes", () -> {
