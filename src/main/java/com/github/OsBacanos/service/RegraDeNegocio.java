@@ -59,7 +59,7 @@ public final class RegraDeNegocio extends RuntimeException {
     }
 
     static UUID idOpcional(String valor, String campo) {
-        return valor == null ? null : id(valor, campo);
+        return valor == null || valor.isBlank() ? null : id(valor, campo);
     }
 
     static <T> T encontrado(Optional<T> valor, String entidade) {
