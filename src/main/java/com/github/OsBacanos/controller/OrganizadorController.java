@@ -1,15 +1,23 @@
 package com.github.OsBacanos.controller;
 
 import com.github.OsBacanos.dto.OrganizadorDTO;
+import com.github.OsBacanos.repository.Database;
+import com.github.OsBacanos.service.Ator;
+import com.github.OsBacanos.service.OrganizadorService;
 import io.javalin.http.Context;
-import java.util.ArrayList;
 import java.util.List;
 
 public class OrganizadorController {
 
+    private OrganizadorService organizadorService;
+
+    public OrganizadorController(Database db) {
+        organizadorService = new OrganizadorService(db);
+    }
+
     public void listar(Context ctx) {
-        // TODO: Call service: listarOrganizadores()
-        List<OrganizadorDTO.Response> response = new ArrayList<>();
+        List<OrganizadorDTO.Response> response =
+            organizadorService.listarOrganizadores(Ator.fromContext(ctx));
 
         ctx.json(response);
     }
@@ -19,8 +27,10 @@ public class OrganizadorController {
             OrganizadorDTO.CreateRequest.class
         );
 
-        // TODO: Call service: criarOrganizador(request)
-        OrganizadorDTO.Response response = new OrganizadorDTO.Response();
+        OrganizadorDTO.Response response = organizadorService.criarOrganizador(
+            Ator.fromContext(ctx),
+            request
+        );
 
         ctx.status(201).json(response);
     }
@@ -28,8 +38,11 @@ public class OrganizadorController {
     public void buscarPorId(Context ctx) {
         String id = ctx.pathParam("id");
 
-        // TODO: Call service: buscarOrganizadorPorId(id)
-        OrganizadorDTO.Response response = new OrganizadorDTO.Response();
+        OrganizadorDTO.Response response =
+            organizadorService.buscarOrganizadorPorId(
+                Ator.fromContext(ctx),
+                id
+            );
 
         ctx.json(response);
     }
@@ -41,8 +54,12 @@ public class OrganizadorController {
             OrganizadorDTO.CreateRequest.class
         );
 
-        // TODO: Call service: atualizarOrganizador(id, request)
-        OrganizadorDTO.Response response = new OrganizadorDTO.Response();
+        OrganizadorDTO.Response response =
+            organizadorService.atualizarOrganizador(
+                Ator.fromContext(ctx),
+                id,
+                request
+            );
 
         ctx.json(response);
     }

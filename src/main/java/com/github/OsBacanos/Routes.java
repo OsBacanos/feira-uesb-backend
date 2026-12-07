@@ -21,8 +21,9 @@ public class Routes {
 
         AuthController authController = new AuthController(authService);
         FeiranteController feiranteController = new FeiranteController(db);
-        OrganizadorController organizadorController =
-            new OrganizadorController();
+        OrganizadorController organizadorController = new OrganizadorController(
+            db
+        );
         EdicaoFeiraController edicaoFeiraController = new EdicaoFeiraController(
             db
         );
