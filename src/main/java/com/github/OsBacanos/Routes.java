@@ -25,7 +25,7 @@ public class Routes {
             new OrganizadorController();
         EdicaoFeiraController edicaoFeiraController =
             new EdicaoFeiraController();
-        CategoriaController categoriaController = new CategoriaController();
+        CategoriaController categoriaController = new CategoriaController(db);
         BarracaController barracaController = new BarracaController(
             db,
             auditoriaService
