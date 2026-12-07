@@ -133,7 +133,7 @@ public class BarracaService {
             var anterior = encontrado(repository.bloquear(conn, barraca), "Barraca");
            
             if (anterior.status() != StatusBarraca.PENDENTE) {
-                if (anterior.status() == status && organizador.toString().equals(anterior.organizadorId()) && java.util.Objects.equals(anterior.motivoRegeicao(), motivo)) {
+                if (anterior.status() == status && organizador.toString().equals(anterior.organizadorId()) && java.util.Objects.equals(anterior.motivoRejeicao(), motivo)) {
                     return anterior;
                 }
 

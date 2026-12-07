@@ -21,7 +21,7 @@ public interface BarracaDTO {
         String descricao,
         String fotoUrl,
         StatusBarraca status,
-        String motivoRegeicao
+        String motivoRejeicao
     ) {}
 
     public record StatusRequest(StatusBarraca status, String motivoRejeicao) {}
