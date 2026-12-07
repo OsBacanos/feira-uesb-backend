@@ -12,10 +12,14 @@ public record Ator(UUID id, Papel papel) {
     }
 
     public static Ator fromContext(Context ctx) {
-        return new Ator(
-            ctx.attribute("usuarioId"),
-            Papel.valueOf("usuarioRole")
-        );
+        String usuarioId = ctx.attribute("usuarioId");
+        String usuarioRole = ctx.attribute("usuarioRole");
+
+        if (usuarioId == null || usuarioRole == null) {
+            return null;
+        }
+
+        return new Ator(UUID.fromString(usuarioId), Papel.valueOf(usuarioRole));
     }
 
     public static Ator exigir(Ator ator, Papel papel) {

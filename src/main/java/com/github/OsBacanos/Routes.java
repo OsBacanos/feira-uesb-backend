@@ -49,8 +49,18 @@ public class Routes {
             path("/feirantes", () -> {
                 get(feiranteController::listar, Role.ORGANIZADOR);
                 post(feiranteController::criar, Role.PUBLICO);
-                get("/{id}", feiranteController::buscarPorId);
-                get("/{id}/barracas", barracaController::listarPorFeiranteId);
+                get(
+                    "/{id}",
+                    feiranteController::buscarPorId,
+                    Role.FEIRANTE,
+                    Role.ORGANIZADOR
+                );
+                get(
+                    "/{id}/barracas",
+                    barracaController::listarPorFeiranteId,
+                    Role.FEIRANTE,
+                    Role.ORGANIZADOR
+                );
                 put("/{id}", feiranteController::atualizar, Role.FEIRANTE);
             });
 
@@ -125,9 +135,14 @@ public class Routes {
             });
 
             path("/reservas", () -> {
-                get(reservaController::listar);
+                get(reservaController::listar, Role.FEIRANTE, Role.ORGANIZADOR);
                 post(reservaController::criar, Role.PUBLICO);
-                get("/{id}", reservaController::buscarPorId);
+                get(
+                    "/{id}",
+                    reservaController::buscarPorId,
+                    Role.FEIRANTE,
+                    Role.ORGANIZADOR
+                );
                 patch(
                     "/{id}/confirmar-pagamento",
                     reservaController::confirmacaoPagamento
@@ -137,7 +152,12 @@ public class Routes {
                     reservaController::retirada,
                     Role.FEIRANTE
                 );
-                patch("/{id}/cancelar", reservaController::cancelamento);
+                patch(
+                    "/{id}/cancelar",
+                    reservaController::cancelamento,
+                    Role.FEIRANTE,
+                    Role.ORGANIZADOR
+                );
             });
         });
     }

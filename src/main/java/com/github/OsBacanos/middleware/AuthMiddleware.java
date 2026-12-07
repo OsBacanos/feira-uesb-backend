@@ -19,14 +19,15 @@ public class AuthMiddleware implements Handler {
     @Override
     public void handle(Context ctx) throws Exception {
         var routeRoles = ctx.routeRoles();
-
-        if (routeRoles.isEmpty() || routeRoles.contains(Role.PUBLICO)) {
-            return;
-        }
+        boolean isPublic =
+            routeRoles.isEmpty() || routeRoles.contains(Role.PUBLICO);
 
         String token = ctx.cookie("jwt");
 
         if (token == null || token.isBlank()) {
+            if (isPublic) {
+                return;
+            }
             throw new UnauthorizedResponse("Cookie de autenticação ausente.");
         }
 
@@ -38,15 +39,21 @@ public class AuthMiddleware implements Handler {
             String roleClaim = jwt.getClaim("role").asString();
 
             if (roleClaim == null) {
+                if (isPublic) {
+                    return;
+                }
                 throw new UnauthorizedResponse("Token sem permissão definida");
             }
 
             userRole = Role.valueOf(roleClaim);
         } catch (JWTVerificationException | IllegalArgumentException e) {
+            if (isPublic) {
+                return;
+            }
             throw new UnauthorizedResponse("Token inválido ou expirado");
         }
 
-        if (!routeRoles.contains(userRole)) {
+        if (!isPublic && !routeRoles.contains(userRole)) {
             throw new ForbiddenResponse("Acesso negado");
         }
 
