@@ -6,14 +6,19 @@ import com.github.OsBacanos.controller.*;
 import com.github.OsBacanos.middleware.AuthMiddleware;
 import com.github.OsBacanos.middleware.Role;
 import com.github.OsBacanos.repository.Database;
+import com.github.OsBacanos.service.AuditoriaService;
 import com.github.OsBacanos.service.AuthService;
 
 public class Routes {
 
     public static void configure() {
         Database db = Database.fromEnvironment();
+
+        AuditoriaService auditoriaService = new AuditoriaService(db);
         AuthService authService = new AuthService(db);
+
         AuthMiddleware authMiddleware = new AuthMiddleware(authService);
+
         AuthController authController = new AuthController(authService);
         FeiranteController feiranteController = new FeiranteController();
         OrganizadorController organizadorController =
@@ -21,7 +26,10 @@ public class Routes {
         EdicaoFeiraController edicaoFeiraController =
             new EdicaoFeiraController();
         CategoriaController categoriaController = new CategoriaController();
-        BarracaController barracaController = new BarracaController();
+        BarracaController barracaController = new BarracaController(
+            db,
+            auditoriaService
+        );
         ProdutoController produtoController = new ProdutoController();
         ReservaController reservaController = new ReservaController();
 
