@@ -36,7 +36,10 @@ public class Routes {
             db,
             auditoriaService
         );
-        ReservaController reservaController = new ReservaController();
+        ReservaController reservaController = new ReservaController(
+            db,
+            auditoriaService
+        );
 
         path("/api/v1", () -> {
             beforeMatched(authMiddleware);
