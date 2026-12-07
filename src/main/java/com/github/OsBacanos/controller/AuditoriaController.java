@@ -16,7 +16,7 @@ public class AuditoriaController {
     }
 
     public void listar(Context ctx) {
-        int pagina = parsePagina(ctx.queryParam("pagina"));
+        int pagina = RegraDeNegocio.pagina(ctx.queryParam("pagina"));
 
         List<AuditoriaRepository.Registro> response = auditoriaService.listar(
             Ator.fromContext(ctx),
@@ -24,16 +24,5 @@ public class AuditoriaController {
         );
 
         ctx.json(response);
-    }
-
-    private int parsePagina(String pagina) {
-        if (pagina == null || pagina.isBlank()) {
-            return 1;
-        }
-        try {
-            return Integer.parseInt(pagina.strip());
-        } catch (NumberFormatException e) {
-            throw new RegraDeNegocio(400, "Página inválida.");
-        }
     }
 }

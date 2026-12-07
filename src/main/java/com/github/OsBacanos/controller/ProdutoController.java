@@ -41,7 +41,7 @@ public class ProdutoController {
                 ? null
                 : Boolean.valueOf(ativoParam.strip());
 
-        int pagina = parsePagina(ctx.queryParam("pagina"));
+        int pagina = RegraDeNegocio.pagina(ctx.queryParam("pagina"));
 
         List<ProdutoDTO.Response> response = produtoService.listarProdutos(
             categoriaId,
@@ -97,7 +97,7 @@ public class ProdutoController {
     public void listarPorBarracaId(Context ctx) {
         String barracaId = ctx.pathParam("id");
 
-        int pagina = parsePagina(ctx.queryParam("pagina"));
+        int pagina = RegraDeNegocio.pagina(ctx.queryParam("pagina"));
 
         List<ProdutoDTO.Response> response = produtoService.listarProdutos(
             null,
@@ -120,17 +120,6 @@ public class ProdutoController {
             return new BigDecimal(valor.strip());
         } catch (NumberFormatException e) {
             throw new RegraDeNegocio(400, campo + " inválido.");
-        }
-    }
-
-    private int parsePagina(String pagina) {
-        if (pagina == null || pagina.isBlank()) {
-            return 1;
-        }
-        try {
-            return Integer.parseInt(pagina.strip());
-        } catch (NumberFormatException e) {
-            throw new RegraDeNegocio(400, "Página inválida.");
         }
     }
 

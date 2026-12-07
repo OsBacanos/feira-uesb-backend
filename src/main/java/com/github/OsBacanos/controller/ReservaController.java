@@ -22,7 +22,7 @@ public class ReservaController {
 
         ReservaDTO.Status status = parseStatus(ctx.queryParam("status"));
 
-        int pagina = parsePagina(ctx.queryParam("pagina"));
+        int pagina = RegraDeNegocio.pagina(ctx.queryParam("pagina"));
 
         List<ReservaDTO.Response> response = reservaService.listarReservas(
             Ator.fromContext(ctx),
@@ -106,17 +106,6 @@ public class ReservaController {
             return ReservaDTO.Status.valueOf(status.strip().toUpperCase());
         } catch (IllegalArgumentException e) {
             throw new RegraDeNegocio(400, "Status de reserva inválido.");
-        }
-    }
-
-    private int parsePagina(String pagina) {
-        if (pagina == null || pagina.isBlank()) {
-            return 1;
-        }
-        try {
-            return Integer.parseInt(pagina.strip());
-        } catch (NumberFormatException e) {
-            throw new RegraDeNegocio(400, "Página inválida.");
         }
     }
 }

@@ -148,7 +148,8 @@ public class Routes {
                 );
                 patch(
                     "/{id}/confirmar-pagamento",
-                    reservaController::confirmacaoPagamento
+                    reservaController::confirmacaoPagamento,
+                    Role.PUBLICO
                 );
                 patch(
                     "/{id}/retirar",

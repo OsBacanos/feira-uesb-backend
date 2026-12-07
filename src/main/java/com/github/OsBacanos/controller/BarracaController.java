@@ -25,7 +25,7 @@ public class BarracaController {
 
         String categoria = ctx.queryParam("categoriaId");
 
-        int pagina = parsePagina(ctx.queryParam("pagina"));
+        int pagina = RegraDeNegocio.pagina(ctx.queryParam("pagina"));
 
         List<BarracaDTO.Response> response = barracaService.listarBarracas(
             Ator.fromContext(ctx),
@@ -94,7 +94,7 @@ public class BarracaController {
     public void listarPorFeiranteId(Context ctx) {
         String feiranteId = ctx.pathParam("id");
 
-        int pagina = parsePagina(ctx.queryParam("pagina"));
+        int pagina = RegraDeNegocio.pagina(ctx.queryParam("pagina"));
 
         List<BarracaDTO.Response> response = barracaService.listarPorFeirante(
             Ator.fromContext(ctx),
@@ -108,7 +108,7 @@ public class BarracaController {
     public void listarPorEdicaoId(Context ctx) {
         String edicaoId = ctx.pathParam("id");
 
-        int pagina = parsePagina(ctx.queryParam("pagina"));
+        int pagina = RegraDeNegocio.pagina(ctx.queryParam("pagina"));
 
         List<BarracaDTO.Response> response = barracaService.listarPorEdicao(
             edicaoId,
@@ -128,17 +128,6 @@ public class BarracaController {
             );
         } catch (IllegalArgumentException e) {
             throw new RegraDeNegocio(400, "Status de barraca inválido.");
-        }
-    }
-
-    private int parsePagina(String pagina) {
-        if (pagina == null || pagina.isBlank()) {
-            return 1;
-        }
-        try {
-            return Integer.parseInt(pagina.strip());
-        } catch (NumberFormatException e) {
-            throw new RegraDeNegocio(400, "Página inválida.");
         }
     }
 }
