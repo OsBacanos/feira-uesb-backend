@@ -4,6 +4,7 @@ import com.github.OsBacanos.dto.ReservaDTO;
 import com.github.OsBacanos.repository.Database;
 import com.github.OsBacanos.service.Ator;
 import com.github.OsBacanos.service.AuditoriaService;
+import com.github.OsBacanos.service.RegraDeNegocio;
 import com.github.OsBacanos.service.ReservaService;
 import io.javalin.http.Context;
 import java.util.List;
@@ -19,11 +20,9 @@ public class ReservaController {
     public void listar(Context ctx) {
         String produtoId = ctx.queryParam("produtoId");
 
-        ReservaDTO.Status status = ReservaDTO.Status.valueOf(
-            ctx.queryParam("status")
-        );
+        ReservaDTO.Status status = parseStatus(ctx.queryParam("status"));
 
-        int pagina = Integer.parseInt(ctx.queryParam("pagina"));
+        int pagina = parsePagina(ctx.queryParam("pagina"));
 
         List<ReservaDTO.Response> response = reservaService.listarReservas(
             Ator.fromContext(ctx),
@@ -97,5 +96,27 @@ public class ReservaController {
         );
 
         ctx.json(response);
+    }
+
+    private ReservaDTO.Status parseStatus(String status) {
+        if (status == null || status.isBlank()) {
+            return null;
+        }
+        try {
+            return ReservaDTO.Status.valueOf(status.strip().toUpperCase());
+        } catch (IllegalArgumentException e) {
+            throw new RegraDeNegocio(400, "Status de reserva inválido.");
+        }
+    }
+
+    private int parsePagina(String pagina) {
+        if (pagina == null || pagina.isBlank()) {
+            return 1;
+        }
+        try {
+            return Integer.parseInt(pagina.strip());
+        } catch (NumberFormatException e) {
+            throw new RegraDeNegocio(400, "Página inválida.");
+        }
     }
 }

@@ -5,6 +5,7 @@ import com.github.OsBacanos.repository.Database;
 import com.github.OsBacanos.service.Ator;
 import com.github.OsBacanos.service.AuditoriaService;
 import com.github.OsBacanos.service.ProdutoService;
+import com.github.OsBacanos.service.RegraDeNegocio;
 import io.javalin.http.Context;
 import java.math.BigDecimal;
 import java.util.List;
@@ -24,17 +25,23 @@ public class ProdutoController {
 
         String nome = ctx.queryParam("nome");
 
-        BigDecimal minimo = BigDecimal.valueOf(
-            Double.parseDouble(ctx.queryParam("minimo"))
+        BigDecimal minimo = parseDecimal(
+            ctx.queryParam("minimo"),
+            "Valor mínimo"
         );
 
-        BigDecimal maximo = BigDecimal.valueOf(
-            Double.parseDouble(ctx.queryParam("maximo"))
+        BigDecimal maximo = parseDecimal(
+            ctx.queryParam("maximo"),
+            "Valor máximo"
         );
 
-        Boolean ativo = Boolean.valueOf(ctx.queryParam("ativo"));
+        String ativoParam = ctx.queryParam("ativo");
+        Boolean ativo =
+            ativoParam == null || ativoParam.isBlank()
+                ? null
+                : Boolean.valueOf(ativoParam.strip());
 
-        int pagina = Integer.parseInt(ctx.queryParam("pagina"));
+        int pagina = parsePagina(ctx.queryParam("pagina"));
 
         List<ProdutoDTO.Response> response = produtoService.listarProdutos(
             categoriaId,
@@ -90,7 +97,7 @@ public class ProdutoController {
     public void listarPorBarracaId(Context ctx) {
         String barracaId = ctx.pathParam("id");
 
-        int pagina = Integer.parseInt(ctx.queryParam("pagina"));
+        int pagina = parsePagina(ctx.queryParam("pagina"));
 
         List<ProdutoDTO.Response> response = produtoService.listarProdutos(
             null,
@@ -103,6 +110,28 @@ public class ProdutoController {
         );
 
         ctx.json(response);
+    }
+
+    private BigDecimal parseDecimal(String valor, String campo) {
+        if (valor == null || valor.isBlank()) {
+            return null;
+        }
+        try {
+            return new BigDecimal(valor.strip());
+        } catch (NumberFormatException e) {
+            throw new RegraDeNegocio(400, campo + " inválido.");
+        }
+    }
+
+    private int parsePagina(String pagina) {
+        if (pagina == null || pagina.isBlank()) {
+            return 1;
+        }
+        try {
+            return Integer.parseInt(pagina.strip());
+        } catch (NumberFormatException e) {
+            throw new RegraDeNegocio(400, "Página inválida.");
+        }
     }
 
     public void criar(Context ctx) {

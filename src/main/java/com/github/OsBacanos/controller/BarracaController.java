@@ -5,6 +5,7 @@ import com.github.OsBacanos.repository.Database;
 import com.github.OsBacanos.service.Ator;
 import com.github.OsBacanos.service.AuditoriaService;
 import com.github.OsBacanos.service.BarracaService;
+import com.github.OsBacanos.service.RegraDeNegocio;
 import io.javalin.http.Context;
 import java.util.List;
 
@@ -17,15 +18,14 @@ public class BarracaController {
     }
 
     public void listar(Context ctx) {
-        BarracaDTO.StatusBarraca status = BarracaDTO.StatusBarraca.valueOf(
-            ctx.queryParam("status")
-        );
+        String statusParam = ctx.queryParam("status");
+        BarracaDTO.StatusBarraca status = parseStatus(statusParam);
 
         String edicao = ctx.queryParam("edicaoId");
 
         String categoria = ctx.queryParam("categoriaId");
 
-        int pagina = Integer.parseInt(ctx.queryParam("pagina"));
+        int pagina = parsePagina(ctx.queryParam("pagina"));
 
         List<BarracaDTO.Response> response = barracaService.listarBarracas(
             Ator.fromContext(ctx),
@@ -94,7 +94,7 @@ public class BarracaController {
     public void listarPorFeiranteId(Context ctx) {
         String feiranteId = ctx.pathParam("id");
 
-        int pagina = Integer.parseInt(ctx.queryParam("pagina"));
+        int pagina = parsePagina(ctx.queryParam("pagina"));
 
         List<BarracaDTO.Response> response = barracaService.listarPorFeirante(
             Ator.fromContext(ctx),
@@ -108,7 +108,7 @@ public class BarracaController {
     public void listarPorEdicaoId(Context ctx) {
         String edicaoId = ctx.pathParam("id");
 
-        int pagina = Integer.parseInt(ctx.queryParam("pagina"));
+        int pagina = parsePagina(ctx.queryParam("pagina"));
 
         List<BarracaDTO.Response> response = barracaService.listarPorEdicao(
             edicaoId,
@@ -116,5 +116,29 @@ public class BarracaController {
         );
 
         ctx.json(response);
+    }
+
+    private BarracaDTO.StatusBarraca parseStatus(String status) {
+        if (status == null || status.isBlank()) {
+            return null;
+        }
+        try {
+            return BarracaDTO.StatusBarraca.valueOf(
+                status.strip().toUpperCase()
+            );
+        } catch (IllegalArgumentException e) {
+            throw new RegraDeNegocio(400, "Status de barraca inválido.");
+        }
+    }
+
+    private int parsePagina(String pagina) {
+        if (pagina == null || pagina.isBlank()) {
+            return 1;
+        }
+        try {
+            return Integer.parseInt(pagina.strip());
+        } catch (NumberFormatException e) {
+            throw new RegraDeNegocio(400, "Página inválida.");
+        }
     }
 }
