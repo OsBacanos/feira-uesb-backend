@@ -40,6 +40,9 @@ public class Routes {
             db,
             auditoriaService
         );
+        AuditoriaController auditoriaController = new AuditoriaController(
+            auditoriaService
+        );
 
         path("/api/v1", () -> {
             beforeMatched(authMiddleware);
@@ -159,6 +162,12 @@ public class Routes {
                     Role.ORGANIZADOR
                 );
             });
+
+            get(
+                "/logs-auditoria",
+                auditoriaController::listar,
+                Role.ORGANIZADOR
+            );
         });
     }
 }
