@@ -21,17 +21,14 @@ public interface BarracaDTO {
         String descricao,
         String fotoUrl,
         StatusBarraca status,
-        String motivoRegeicao
-    ) {}
-
-    public record StatusRequest(
-        StatusBarraca status, 
         String motivoRejeicao
     ) {}
 
-    enum StatusBarraca {
+    public record StatusRequest(StatusBarraca status, String motivoRejeicao) {}
+
+    public enum StatusBarraca {
         PENDENTE,
         APROVADA,
-        REJEITADA
+        REJEITADA,
     }
 }

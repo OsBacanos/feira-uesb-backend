@@ -1,15 +1,23 @@
 package com.github.OsBacanos.controller;
 
 import com.github.OsBacanos.dto.EdicaoFeiraDTO;
+import com.github.OsBacanos.repository.Database;
+import com.github.OsBacanos.service.Ator;
+import com.github.OsBacanos.service.EdicaoFeiraService;
 import io.javalin.http.Context;
-import java.util.ArrayList;
 import java.util.List;
 
 public class EdicaoFeiraController {
 
+    private EdicaoFeiraService edicaoFeiraService;
+
+    public EdicaoFeiraController(Database db) {
+        edicaoFeiraService = new EdicaoFeiraService(db);
+    }
+
     public void listar(Context ctx) {
-        // TODO: Call service: listarEdicoes();
-        List<EdicaoFeiraDTO.Response> response = new ArrayList<>();
+        List<EdicaoFeiraDTO.Response> response =
+            edicaoFeiraService.listarEdicoes();
 
         ctx.json(response);
     }
@@ -19,8 +27,10 @@ public class EdicaoFeiraController {
             EdicaoFeiraDTO.CreateRequest.class
         );
 
-        // TODO: Call service: criarEdicao(request)
-        EdicaoFeiraDTO.Response response = new EdicaoFeiraDTO.Response();
+        EdicaoFeiraDTO.Response response = edicaoFeiraService.criarEdicao(
+            Ator.fromContext(ctx),
+            request
+        );
 
         ctx.status(201).json(response);
     }
@@ -28,8 +38,9 @@ public class EdicaoFeiraController {
     public void buscarPorId(Context ctx) {
         String id = ctx.pathParam("id");
 
-        // TODO: Call service: buscarEdicaoPorId(id)
-        EdicaoFeiraDTO.Response response = new EdicaoFeiraDTO.Response();
+        EdicaoFeiraDTO.Response response = edicaoFeiraService.buscarEdicaoPorId(
+            id
+        );
 
         ctx.json(response);
     }
@@ -41,8 +52,11 @@ public class EdicaoFeiraController {
             EdicaoFeiraDTO.CreateRequest.class
         );
 
-        // TODO: Call service: atualizarEdicao(id, request)
-        EdicaoFeiraDTO.Response response = new EdicaoFeiraDTO.Response();
+        EdicaoFeiraDTO.Response response = edicaoFeiraService.atualizarEdicao(
+            Ator.fromContext(ctx),
+            id,
+            request
+        );
 
         ctx.json(response);
     }

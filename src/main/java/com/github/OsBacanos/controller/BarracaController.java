@@ -1,15 +1,39 @@
 package com.github.OsBacanos.controller;
 
 import com.github.OsBacanos.dto.BarracaDTO;
+import com.github.OsBacanos.repository.Database;
+import com.github.OsBacanos.service.Ator;
+import com.github.OsBacanos.service.AuditoriaService;
+import com.github.OsBacanos.service.BarracaService;
+import com.github.OsBacanos.service.RegraDeNegocio;
 import io.javalin.http.Context;
-import java.util.ArrayList;
 import java.util.List;
 
 public class BarracaController {
 
+    private BarracaService barracaService;
+
+    public BarracaController(Database db, AuditoriaService auditoriaService) {
+        barracaService = new BarracaService(db, auditoriaService);
+    }
+
     public void listar(Context ctx) {
-        // TODO: Call service: listarBarracas()
-        List<BarracaDTO.Response> response = new ArrayList<>();
+        String statusParam = ctx.queryParam("status");
+        BarracaDTO.StatusBarraca status = parseStatus(statusParam);
+
+        String edicao = ctx.queryParam("edicaoId");
+
+        String categoria = ctx.queryParam("categoriaId");
+
+        int pagina = RegraDeNegocio.pagina(ctx.queryParam("pagina"));
+
+        List<BarracaDTO.Response> response = barracaService.listarBarracas(
+            Ator.fromContext(ctx),
+            status,
+            edicao,
+            categoria,
+            pagina
+        );
 
         ctx.json(response);
     }
@@ -19,8 +43,10 @@ public class BarracaController {
             BarracaDTO.CreateRequest.class
         );
 
-        // TODO: Call service: criarBarraca(request)
-        BarracaDTO.Response response = new BarracaDTO.Response();
+        BarracaDTO.Response response = barracaService.criarBarraca(
+            Ator.fromContext(ctx),
+            request
+        );
 
         ctx.status(201).json(response);
     }
@@ -28,8 +54,7 @@ public class BarracaController {
     public void buscarPorId(Context ctx) {
         String id = ctx.pathParam("id");
 
-        // TODO: Call service: buscarBarracaPorId(id)
-        BarracaDTO.Response response = new BarracaDTO.Response();
+        BarracaDTO.Response response = barracaService.buscarBarracaPorId(id);
 
         ctx.json(response);
     }
@@ -41,8 +66,11 @@ public class BarracaController {
             BarracaDTO.CreateRequest.class
         );
 
-        // TODO: Call service: atualizarBarraca(id, request)
-        BarracaDTO.Response response = new BarracaDTO.Response();
+        BarracaDTO.Response response = barracaService.atualizarBarraca(
+            Ator.fromContext(ctx),
+            id,
+            request
+        );
 
         ctx.json(response);
     }
@@ -50,8 +78,15 @@ public class BarracaController {
     public void atualizarStatus(Context ctx) {
         String id = ctx.pathParam("id");
 
-        // TODO: Call service: atualizarStatusBarraca(id)
-        BarracaDTO.Response response = new BarracaDTO.Response();
+        BarracaDTO.StatusRequest request = ctx.bodyAsClass(
+            BarracaDTO.StatusRequest.class
+        );
+
+        BarracaDTO.Response response = barracaService.atualizarStatusBarraca(
+            Ator.fromContext(ctx),
+            id,
+            request
+        );
 
         ctx.json(response);
     }
@@ -59,8 +94,13 @@ public class BarracaController {
     public void listarPorFeiranteId(Context ctx) {
         String feiranteId = ctx.pathParam("id");
 
-        // TODO: Call service: listarBarracasPorFeiranteId(feiranteId)
-        List<BarracaDTO.Response> response = new ArrayList<>();
+        int pagina = RegraDeNegocio.pagina(ctx.queryParam("pagina"));
+
+        List<BarracaDTO.Response> response = barracaService.listarPorFeirante(
+            Ator.fromContext(ctx),
+            feiranteId,
+            pagina
+        );
 
         ctx.json(response);
     }
@@ -68,9 +108,26 @@ public class BarracaController {
     public void listarPorEdicaoId(Context ctx) {
         String edicaoId = ctx.pathParam("id");
 
-        // TODO: Call service: listarBarracasPorEdicaoId(edicaoId)
-        List<BarracaDTO.Response> response = new ArrayList<>();
+        int pagina = RegraDeNegocio.pagina(ctx.queryParam("pagina"));
+
+        List<BarracaDTO.Response> response = barracaService.listarPorEdicao(
+            edicaoId,
+            pagina
+        );
 
         ctx.json(response);
+    }
+
+    private BarracaDTO.StatusBarraca parseStatus(String status) {
+        if (status == null || status.isBlank()) {
+            return null;
+        }
+        try {
+            return BarracaDTO.StatusBarraca.valueOf(
+                status.strip().toUpperCase()
+            );
+        } catch (IllegalArgumentException e) {
+            throw new RegraDeNegocio(400, "Status de barraca inválido.");
+        }
     }
 }

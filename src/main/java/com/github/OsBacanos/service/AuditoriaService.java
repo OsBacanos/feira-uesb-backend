@@ -11,9 +11,11 @@ import java.util.List;
 import java.util.UUID;
 
 public class AuditoriaService {
+
     private final Database db;
     private final AuditoriaRepository repository = new AuditoriaRepository();
-    private final ObjectMapper json = new ObjectMapper();
+    private final ObjectMapper json =
+        new ObjectMapper().findAndRegisterModules();
 
     public AuditoriaService(Database db) {
         this.db = db;
@@ -24,22 +26,59 @@ public class AuditoriaService {
         int limite = 50;
         int deslocamento = RegraDeNegocio.deslocamento(pagina, limite);
 
-        return db.consultar(conn -> repository.listar(conn, limite, deslocamento));
+        return db.consultar(conn ->
+            repository.listar(conn, limite, deslocamento)
+        );
     }
 
-    void registrar(Connection conn, String entidade, UUID id, String acao, Ator ator, Object antes, Object depois) throws SQLException {
-        registrar(conn, entidade, id, acao, ator.id().toString(), antes, depois);
+    void registrar(
+        Connection conn,
+        String entidade,
+        UUID id,
+        String acao,
+        Ator ator,
+        Object antes,
+        Object depois
+    ) throws SQLException {
+        registrar(
+            conn,
+            entidade,
+            id,
+            acao,
+            ator.id().toString(),
+            antes,
+            depois
+        );
     }
 
-    void registrar(Connection conn, String entidade, UUID id, String acao, String autor, Object antes, Object depois) throws SQLException {
-        repository.registrar(conn, entidade, id, acao, autor, serializar(antes), serializar(depois));
+    void registrar(
+        Connection conn,
+        String entidade,
+        UUID id,
+        String acao,
+        String autor,
+        Object antes,
+        Object depois
+    ) throws SQLException {
+        repository.registrar(
+            conn,
+            entidade,
+            id,
+            acao,
+            autor,
+            serializar(antes),
+            serializar(depois)
+        );
     }
 
     private String serializar(Object registro) {
         try {
             return registro == null ? null : json.writeValueAsString(registro);
         } catch (JsonProcessingException e) {
-            throw new IllegalStateException("Não foi possível registrar a auditoria.", e);
+            throw new IllegalStateException(
+                "Não foi possível registrar a auditoria.",
+                e
+            );
         }
     }
 }

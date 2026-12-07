@@ -37,6 +37,17 @@ public final class RegraDeNegocio extends RuntimeException {
         return valor == null ? "" : valor.strip();
     }
 
+    public static int pagina(String valor) {
+        if (valor == null || valor.isBlank()) {
+            return 1;
+        }
+        try {
+            return Integer.parseInt(valor.strip());
+        } catch (NumberFormatException e) {
+            throw new RegraDeNegocio(400, "Página inválida.");
+        }
+    }
+
     static int deslocamento(int pagina, int limite) {
         if (pagina < 1 || pagina - 1 > Integer.MAX_VALUE / limite) {
             throw new RegraDeNegocio(400, "Página inválida.");
@@ -59,7 +70,7 @@ public final class RegraDeNegocio extends RuntimeException {
     }
 
     static UUID idOpcional(String valor, String campo) {
-        return valor == null ? null : id(valor, campo);
+        return valor == null || valor.isBlank() ? null : id(valor, campo);
     }
 
     static <T> T encontrado(Optional<T> valor, String entidade) {
