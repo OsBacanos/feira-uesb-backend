@@ -20,7 +20,7 @@ public class Routes {
         AuthMiddleware authMiddleware = new AuthMiddleware(authService);
 
         AuthController authController = new AuthController(authService);
-        FeiranteController feiranteController = new FeiranteController();
+        FeiranteController feiranteController = new FeiranteController(db);
         OrganizadorController organizadorController =
             new OrganizadorController();
         EdicaoFeiraController edicaoFeiraController = new EdicaoFeiraController(
