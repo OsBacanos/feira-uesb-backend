@@ -65,44 +65,44 @@ Categorias compartilhadas entre barracas e produtos.
 
 ### Barracas (`/barracas`)
 
-| Método  | Rota                      | Descrição                                                                          | Acesso          |
-| :------ | :------------------------ | :--------------------------------------------------------------------------------- | :-------------- |
-| `GET`   | `/barracas`               | Lista barracas (suporta filtros como `?status=`, `?edicao_id=`, `?categoria_id=`). | Público         |
-| `POST`  | `/barracas`               | Solicita/cadastra uma nova barraca em uma edição.                                  | Feirante        |
-| `GET`   | `/barracas/{id}`          | Retorna os detalhes de uma barraca específica.                                     | Público         |
-| `GET`   | `/barracas/{id}/produtos` | Lista os produtos vinculados a uma barraca.                                        | Público         |
-| `POST`  | `/barracas/{id}/produtos` | Cadastra um novo produto vinculado à barraca especificada.                         | Feirante (dono) |
-| `PUT`   | `/barracas/{id}`          | Atualiza nome, descrição ou foto da barraca.                                       | Feirante (dono) |
-| `PATCH` | `/barracas/{id}/status`   | Aprova ou rejeita uma barraca (define `status` e `motivo_rejeicao`).               | Organizador     |
+| Método  | Rota                      | Descrição                                                                        | Acesso          |
+| :------ | :------------------------ | :------------------------------------------------------------------------------- | :-------------- |
+| `GET`   | `/barracas`               | Lista barracas (suporta filtros como `?status=`, `?edicaoId=`, `?categoriaId=`). | Público         |
+| `POST`  | `/barracas`               | Solicita/cadastra uma nova barraca em uma edição.                                | Feirante        |
+| `GET`   | `/barracas/{id}`          | Retorna os detalhes de uma barraca específica.                                   | Público         |
+| `GET`   | `/barracas/{id}/produtos` | Lista os produtos vinculados a uma barraca.                                      | Público         |
+| `POST`  | `/barracas/{id}/produtos` | Cadastra um novo produto vinculado à barraca especificada.                       | Feirante (dono) |
+| `PUT`   | `/barracas/{id}`          | Atualiza nome, descrição ou foto da barraca.                                     | Feirante (dono) |
+| `PATCH` | `/barracas/{id}/status`   | Aprova ou rejeita uma barraca (define `status` e `motivoRejeicao`).              | Organizador     |
 
 ---
 
 ### Produtos (`/produtos`)
 
-| Método  | Rota                   | Descrição                                                                        | Acesso          |
-| :------ | :--------------------- | :------------------------------------------------------------------------------- | :-------------- |
-| `GET`   | `/produtos`            | Lista o catálogo de produtos (suporta filtros como `?categoria_id=`, `?ativo=`). | Público         |
-| `GET`   | `/produtos/{id}`       | Retorna os detalhes de um produto específico.                                    | Público         |
-| `PUT`   | `/produtos/{id}`       | Atualiza nome, descrição, preço, foto ou estoque do produto.                     | Feirante (dono) |
-| `PATCH` | `/produtos/{id}/ativo` | Ativa ou desativa a exibição do produto (`ativo`).                               | Feirante (dono) |
+| Método  | Rota                   | Descrição                                                                       | Acesso          |
+| :------ | :--------------------- | :------------------------------------------------------------------------------ | :-------------- |
+| `GET`   | `/produtos`            | Lista o catálogo de produtos (suporta filtros como `?categoriaId=`, `?ativo=`). | Público         |
+| `GET`   | `/produtos/{id}`       | Retorna os detalhes de um produto específico.                                   | Público         |
+| `PUT`   | `/produtos/{id}`       | Atualiza nome, descrição, preço, foto ou estoque do produto.                    | Feirante (dono) |
+| `PATCH` | `/produtos/{id}/ativo` | Ativa ou desativa a exibição do produto (`ativo`).                              | Feirante (dono) |
 
 ---
 
 ### Reservas (`/reservas`)
 
-| Método  | Rota                                 | Descrição                                                                      | Acesso                |
-| :------ | :----------------------------------- | :----------------------------------------------------------------------------- | :-------------------- |
-| `GET`   | `/reservas`                          | Lista reservas (suporta filtros por status ou produto).                        | Autenticado           |
-| `POST`  | `/reservas`                          | Cria uma reserva, decrementa o estoque e gera `codigo_retirada` e `expira_em`. | Público               |
-| `GET`   | `/reservas/{id}`                     | Retorna os detalhes, status e código de retirada de uma reserva.               | Público / Autenticado |
-| `PATCH` | `/reservas/{id}/confirmar-pagamento` | Registra o `id_transacao_pix` e confirma o pagamento da reserva.               | Sistema / Webhook     |
-| `PATCH` | `/reservas/{id}/retirar`             | Valida o `codigo_retirada` e registra a data/hora em `retirado_em`.            | Feirante              |
-| `PATCH` | `/reservas/{id}/cancelar`            | Cancela a reserva e devolve a quantidade reservada ao estoque do produto.      | Autenticado / Sistema |
+| Método  | Rota                                 | Descrição                                                                    | Acesso                |
+| :------ | :----------------------------------- | :--------------------------------------------------------------------------- | :-------------------- |
+| `GET`   | `/reservas`                          | Lista reservas (suporta filtros por status ou produto).                      | Autenticado           |
+| `POST`  | `/reservas`                          | Cria uma reserva, decrementa o estoque e gera `codigoRetirada` e `expiraEm`. | Público               |
+| `GET`   | `/reservas/{id}`                     | Retorna os detalhes, status e código de retirada de uma reserva.             | Público / Autenticado |
+| `PATCH` | `/reservas/{id}/confirmar-pagamento` | Registra o `idTransacaoPix` e confirma o pagamento da reserva.               | Sistema / Webhook     |
+| `PATCH` | `/reservas/{id}/retirar`             | Valida o `codigoRetirada` e registra a data/hora em `retiradoEm`.            | Feirante              |
+| `PATCH` | `/reservas/{id}/cancelar`            | Cancela a reserva e devolve a quantidade reservada ao estoque do produto.    | Autenticado / Sistema |
 
 ---
 
 ### Auditoria (`/logs-auditoria`)
 
-| Método | Rota              | Descrição                                                                | Acesso      |
-| :----- | :---------------- | :----------------------------------------------------------------------- | :---------- |
-| `GET`  | `/logs-auditoria` | Consulta o histórico de alterações (`dados_anteriores` e `dados_novos`). | Organizador |
+| Método | Rota              | Descrição                                                              | Acesso      |
+| :----- | :---------------- | :--------------------------------------------------------------------- | :---------- |
+| `GET`  | `/logs-auditoria` | Consulta o histórico de alterações (`dadosAnteriores` e `dadosNovos`). | Organizador |
