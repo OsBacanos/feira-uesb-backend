@@ -32,7 +32,10 @@ public class Routes {
             db,
             auditoriaService
         );
-        ProdutoController produtoController = new ProdutoController();
+        ProdutoController produtoController = new ProdutoController(
+            db,
+            auditoriaService
+        );
         ReservaController reservaController = new ReservaController();
 
         path("/api/v1", () -> {
