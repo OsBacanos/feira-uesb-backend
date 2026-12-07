@@ -23,8 +23,9 @@ public class Routes {
         FeiranteController feiranteController = new FeiranteController();
         OrganizadorController organizadorController =
             new OrganizadorController();
-        EdicaoFeiraController edicaoFeiraController =
-            new EdicaoFeiraController();
+        EdicaoFeiraController edicaoFeiraController = new EdicaoFeiraController(
+            db
+        );
         CategoriaController categoriaController = new CategoriaController(db);
         BarracaController barracaController = new BarracaController(
             db,
