@@ -12,8 +12,10 @@ import com.github.OsBacanos.service.AuthService;
 public class Routes {
 
     public static void configure() {
-        Database db = Database.fromEnvironment();
+        configure(Database.fromEnvironment());
+    }
 
+    public static void configure(Database db) {
         AuditoriaService auditoriaService = new AuditoriaService(db);
         AuthService authService = new AuthService(db);
 
