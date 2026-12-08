@@ -58,14 +58,6 @@ public class ReservaService {
 
     public record Acompanhamento(Status status, java.time.OffsetDateTime expiraEm) {}
 
-    public ReservaDTO.Response buscarParaCheckout(String id, String codigo) {
-        UUID reserva = id(id, "Reserva");
-        var item = db.consultar(conn -> encontrado(repository.buscar(conn, reserva), "Reserva"));
-        if (!item.codigoRetirada().equals(codigo)) throw new RegraDeNegocio(404, "Reserva não encontrada.");
-        if (item.status() != Status.PENDENTE) throw new RegraDeNegocio(409, "A reserva não está aguardando pagamento.");
-        return item;
-    }
-
     public Acompanhamento acompanhar(String id) {
         UUID reserva = id(id, "Reserva");
         var item = db.consultar(conn -> encontrado(repository.buscar(conn, reserva), "Reserva"));

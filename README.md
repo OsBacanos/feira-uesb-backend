@@ -14,24 +14,6 @@ Na primeira inicialização do volume, são executados os scripts SQL do projeto
 Para ligar o frontend local à API, defina `FEIRA_API_URL=http://127.0.0.1:7070`
 no `.env.local` do frontend.
 
-### Pix de teste com Stripe Checkout
-
-Use um ambiente de testes da Stripe com Pix habilitado. No arquivo de ambiente local do backend,
-configure `STRIPE_TEST_SECRET_KEY` com a chave restrita `rk_test_...` com permissão
-**Checkout Sessions → Gravação (Write)**, ou com a chave secreta de teste `sk_test_...`.
-Configure também
-`FEIRA_FRONTEND_URL` com a URL do frontend local.
-Em outro terminal, encaminhe os eventos com a Stripe CLI:
-
-```sh
-stripe listen --events checkout.session.completed,checkout.session.async_payment_succeeded --forward-to http://127.0.0.1:7070/api/v1/stripe/webhook-teste
-```
-
-Configure `STRIPE_WEBHOOK_SECRET` no ambiente local com o segredo `whsec_...` exibido e
-recrie o contêiner da API. Depois de reservar um produto de pelo menos R$ 0,50,
-use **Abrir Pix de teste** no comprovante e conclua a simulação da Stripe.
-Consulte a reserva para conferir o status `PAGA`. Mantenha as chaves e o segredo fora do Git.
-
 ---
 
 ### Autenticação

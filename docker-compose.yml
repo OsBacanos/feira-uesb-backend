@@ -31,9 +31,6 @@ services:
       DB_USER: postgres
       DB_PASSWORD: feira_uesb_dev_password
       JWT_SECRET: feira-uesb-dev-jwt-secret-2026-chave-local
-      STRIPE_TEST_SECRET_KEY: ${STRIPE_TEST_SECRET_KEY:-}
-      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
-      FEIRA_FRONTEND_URL: ${FEIRA_FRONTEND_URL:-http://127.0.0.1:3012}
 
 volumes:
   postgres_data:
