@@ -56,6 +56,18 @@ public class ReservaService {
         });
     }
 
+    public record Acompanhamento(Status status, java.time.OffsetDateTime expiraEm) {}
+
+    public Acompanhamento acompanhar(String id) {
+        UUID reserva = id(id, "Reserva");
+        var item = db.consultar(conn -> encontrado(repository.buscar(conn, reserva), "Reserva"));
+        Status status = item.status();
+        if (status == Status.PENDENTE && !item.expiraEm().isAfter(java.time.OffsetDateTime.now())) {
+            status = Status.EXPIRADA;
+        }
+        return new Acompanhamento(status, item.expiraEm());
+    }
+
     public ReservaDTO.Response criarReserva(ReservaDTO.CreateRequest request) {
         UUID produto = id(request.produtoId(), "Produto");
         String nome = texto(request.nomeConsumidor(), "Nome");
@@ -133,6 +145,22 @@ public class ReservaService {
         }
 
         return resultado;
+    }
+
+    public ReservaDTO.Response registrarPagamentoPresencial(Ator ator, String id) {
+        Ator.exigir(ator, Papel.FEIRANTE);
+        UUID reserva = id(id, "Reserva");
+        return db.transacao(conn -> {
+            var anterior = bloquearReserva(conn, reserva);
+            verificarTitular(conn, ator, anterior);
+            if (anterior.status() == Status.PAGA && anterior.idTransacaoPix() == null) {
+                return anterior;
+            }
+            var paga = repository.confirmarPagamento(conn, reserva, null)
+                .orElseThrow(() -> new RegraDeNegocio(409, "Reserva indisponível para pagamento."));
+            registrar(conn, "PAGAMENTO_PRESENCIAL", ator.id().toString(), anterior, paga);
+            return paga;
+        });
     }
 
     public ReservaDTO.Response retirar(Ator ator, String id, String codigo) {

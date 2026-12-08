@@ -103,7 +103,7 @@ Categorias compartilhadas entre barracas e produtos.
 | `GET`   | `/reservas`                          | Lista reservas (suporta filtros por status ou produto).                      | Autenticado           |
 | `POST`  | `/reservas`                          | Cria uma reserva, decrementa o estoque e gera `codigoRetirada` e `expiraEm`. | Público               |
 | `GET`   | `/reservas/{id}`                     | Retorna os detalhes, status e código de retirada de uma reserva.             | Público / Autenticado |
-| `PATCH` | `/reservas/{id}/confirmar-pagamento` | Registra o `idTransacaoPix` e confirma o pagamento da reserva.               | Sistema / Webhook     |
+| `PATCH` | `/reservas/{id}/pagamento-presencial` | Registra o recebimento do pagamento na barraca. | Feirante responsável pela barraca |
 | `PATCH` | `/reservas/{id}/retirar`             | Valida o `codigoRetirada` e registra a data/hora em `retiradoEm`.            | Feirante              |
 | `PATCH` | `/reservas/{id}/cancelar`            | Cancela a reserva e devolve a quantidade reservada ao estoque do produto.    | Autenticado / Sistema |
 

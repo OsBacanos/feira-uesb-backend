@@ -44,6 +44,11 @@ public class ReservaController {
         ctx.status(201).json(response);
     }
 
+    public void acompanhar(Context ctx) {
+        ctx.header("Cache-Control", "no-store");
+        ctx.json(reservaService.acompanhar(ctx.pathParam("id")));
+    }
+
     public void buscarPorId(Context ctx) {
         String id = ctx.pathParam("id");
 
@@ -55,20 +60,9 @@ public class ReservaController {
         ctx.json(response);
     }
 
-    public void confirmacaoPagamento(Context ctx) {
-        String id = ctx.pathParam("id");
-
-        ReservaDTO.PagamentoRequest request = ctx.bodyAsClass(
-            ReservaDTO.PagamentoRequest.class
-        );
-
-        ReservaDTO.Response response = reservaService.confirmarPagamento(
-            id,
-            request.transacaoPix(),
-            request.valorPago()
-        );
-
-        ctx.json(response);
+    public void pagamentoPresencial(Context ctx) {
+        var reserva = reservaService.registrarPagamentoPresencial(Ator.fromContext(ctx), ctx.pathParam("id"));
+        ctx.json(java.util.Map.of("reservaId", reserva.reservaId(), "status", reserva.status()));
     }
 
     public void retirada(Context ctx) {

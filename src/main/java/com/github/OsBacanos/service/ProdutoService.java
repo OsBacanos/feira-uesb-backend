@@ -50,6 +50,15 @@ public class ProdutoService {
         return db.consultar(conn -> repository.listarPublicos(conn, filtro));
     }
 
+    public List<ProdutoDTO.Response> listarParaGestao(Ator ator, String id) {
+        UUID barraca = id(id, "Barraca");
+        return db.consultar(conn -> {
+            var dona = encontrado(barracas.buscarComHistorico(conn, barraca), "Barraca");
+            Ator.exigirProprietario(ator, Papel.FEIRANTE, dona);
+            return repository.listarParaGestao(conn, barraca);
+        });
+    }
+
     public ProdutoDTO.Detalhe buscarProdutoPorId(String id) {
         UUID produto = id(id, "Produto");
         var estoque = db.consultar(conn -> encontrado(repository.buscarPublico(conn, produto), "Produto"));

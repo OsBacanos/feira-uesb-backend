@@ -94,6 +94,10 @@ public class ProdutoController {
         ctx.json(response);
     }
 
+    public void listarParaGestao(Context ctx) {
+        ctx.json(produtoService.listarParaGestao(Ator.fromContext(ctx), ctx.pathParam("id")));
+    }
+
     public void listarPorBarracaId(Context ctx) {
         String barracaId = ctx.pathParam("id");
 

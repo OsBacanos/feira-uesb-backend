@@ -57,6 +57,11 @@ public class ProdutoRepository {
             """, linha -> new EstoquePublico(mapear(linha), linha.getLong("reservado"), linha.getLong("a_devolver")), id);
     }
 
+    public List<ProdutoDTO.Response> listarParaGestao(Connection db, UUID barraca) throws SQLException {
+        return Jdbc.listar(db, "SELECT " + CAMPOS + " FROM feira_uesb.produto WHERE barraca_id = ? ORDER BY nome, produto_id",
+            ProdutoRepository::mapear, barraca);
+    }
+
     public Optional<ProdutoDTO.Response> buscar(Connection db, UUID id) throws SQLException {
         return Jdbc.buscar(db, "SELECT " + CAMPOS + "FROM feira_uesb.produto WHERE produto_id = ?", ProdutoRepository::mapear, id);
     }
