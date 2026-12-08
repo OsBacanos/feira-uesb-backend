@@ -59,7 +59,7 @@ public class ProdutoController {
     public void buscarPorId(Context ctx) {
         String id = ctx.pathParam("id");
 
-        ProdutoDTO.Response response = produtoService.buscarProdutoPorId(id);
+        ProdutoDTO.Detalhe response = produtoService.buscarProdutoPorId(id);
 
         ctx.json(response);
     }

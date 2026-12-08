@@ -39,8 +39,22 @@ public class ProdutoRepository {
             filtro.maximo(), filtro.maximo(), filtro.limite(), filtro.deslocamento());
     }
 
-    public Optional<ProdutoDTO.Response> buscarPublico(Connection db, UUID id) throws SQLException {
-        return Jdbc.buscar(db, CONSULTA_PUBLICA + " AND p.produto_id = ?", ProdutoRepository::mapear, id);
+    public Optional<EstoquePublico> buscarPublico(Connection db, UUID id) throws SQLException {
+        return Jdbc.buscar(db, "SELECT produto.*, reservas.* FROM (" + CONSULTA_PUBLICA + """
+             AND p.produto_id = ?) produto
+            CROSS JOIN LATERAL (
+                SELECT
+                    COALESCE(sum(quantidade) FILTER (
+                        WHERE status IN ('PAGA', 'RETIRADA')
+                           OR (status = 'PENDENTE' AND expira_em > statement_timestamp())
+                    ), 0) AS reservado,
+                    COALESCE(sum(quantidade) FILTER (
+                        WHERE status = 'PENDENTE' AND expira_em <= statement_timestamp()
+                    ), 0) AS a_devolver
+                FROM feira_uesb.reserva
+                WHERE produto_id = produto.produto_id
+            ) reservas
+            """, linha -> new EstoquePublico(mapear(linha), linha.getLong("reservado"), linha.getLong("a_devolver")), id);
     }
 
     public Optional<ProdutoDTO.Response> buscar(Connection db, UUID id) throws SQLException {
@@ -107,4 +121,6 @@ public class ProdutoRepository {
     }
 
     public record Filtro(UUID categoria, UUID barraca, String nome, BigDecimal minimo, BigDecimal maximo, int limite, int deslocamento) {}
+
+    public record EstoquePublico(ProdutoDTO.Response produto, long reservado, long aDevolver) {}
 }

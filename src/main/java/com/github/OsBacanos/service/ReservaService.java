@@ -79,9 +79,7 @@ public class ReservaService {
             }
 
             long reservado = repository.contarUnidadesReservadas(conn, produto);
-            long estoqueDeclarado = atual.estoque() + reservado;
-           
-            if (quantidade > atual.estoque() || reservado + quantidade > estoqueDeclarado / 2) {
+            if (quantidade > cotaDisponivel(atual.estoque(), reservado)) {
                 throw new RegraDeNegocio(409, "Quantidade indisponível para reserva.");
             }
 
@@ -97,6 +95,10 @@ public class ReservaService {
 
             return reserva;
         });
+    }
+
+    static long cotaDisponivel(long estoque, long reservado) {
+        return Math.max(0, (estoque + reservado) / 2 - reservado);
     }
 
     // Chamado pelo adaptador do provedor após validar a autenticidade do evento.

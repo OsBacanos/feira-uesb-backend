@@ -6,6 +6,14 @@ API RESTful para gerenciamento de edições de feira, feirantes, barracas, produ
 
 **URL Base:** `/api/v1`
 
+### Execução local com PostgreSQL
+
+Na raiz deste repositório, execute `docker compose up -d --build`. O Compose
+inicia o PostgreSQL e liga a API ao serviço `db` pela variável `DB_URL`.
+Na primeira inicialização do volume, são executados os scripts SQL do projeto.
+Para ligar o frontend local à API, defina `FEIRA_API_URL=http://127.0.0.1:7070`
+no `.env.local` do frontend.
+
 ---
 
 ### Autenticação

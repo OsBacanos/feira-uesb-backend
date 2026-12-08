@@ -50,10 +50,12 @@ public class ProdutoService {
         return db.consultar(conn -> repository.listarPublicos(conn, filtro));
     }
 
-    public ProdutoDTO.Response buscarProdutoPorId(String id) {
+    public ProdutoDTO.Detalhe buscarProdutoPorId(String id) {
         UUID produto = id(id, "Produto");
-        
-        return db.consultar(conn -> encontrado(repository.buscarPublico(conn, produto), "Produto"));
+        var estoque = db.consultar(conn -> encontrado(repository.buscarPublico(conn, produto), "Produto"));
+        var item = estoque.produto();
+        long disponivel = ReservaService.cotaDisponivel(item.estoque() + estoque.aDevolver(), estoque.reservado());
+        return new ProdutoDTO.Detalhe(item, disponivel);
     }
 
     public ProdutoDTO.Response criarProduto(Ator ator, String barracaId, ProdutoDTO.CreateRequest request) {

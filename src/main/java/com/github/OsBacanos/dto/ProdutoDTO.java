@@ -1,5 +1,7 @@
 package com.github.OsBacanos.dto;
 
+import com.fasterxml.jackson.annotation.JsonUnwrapped;
+
 public interface ProdutoDTO {
     public record CreateRequest(
         String categoriaId,
@@ -21,4 +23,6 @@ public interface ProdutoDTO {
         Integer estoque,
         boolean ativo
     ) {}
+
+    public record Detalhe(@JsonUnwrapped Response produto, long quantidadeDisponivelParaReserva) {}
 }
