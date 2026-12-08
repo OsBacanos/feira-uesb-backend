@@ -125,6 +125,12 @@ public class Routes {
                     barracaController::atualizarStatus,
                     Role.ORGANIZADOR
                 );
+                delete(
+                    "/{id}",
+                    barracaController::remover,
+                    Role.FEIRANTE,
+                    Role.ORGANIZADOR
+                );
             });
 
             path("/produtos", () -> {
