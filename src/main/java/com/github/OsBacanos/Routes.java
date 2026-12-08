@@ -141,6 +141,7 @@ public class Routes {
             path("/reservas", () -> {
                 get(reservaController::listar, Role.FEIRANTE, Role.ORGANIZADOR);
                 post(reservaController::criar, Role.PUBLICO);
+                post("/{id}/pix-teste", reservaController::checkoutTeste, Role.PUBLICO);
                 get("/{id}/acompanhamento", reservaController::acompanhar, Role.PUBLICO);
                 get(
                     "/{id}",
@@ -166,6 +167,7 @@ public class Routes {
                 );
             });
 
+            post("/stripe/webhook-teste", reservaController::webhookStripeTeste, Role.PUBLICO);
             get(
                 "/logs-auditoria",
                 auditoriaController::listar,
