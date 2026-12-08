@@ -11,10 +11,6 @@ import com.github.OsBacanos.service.AuthService;
 
 public class Routes {
 
-    public static void configure() {
-        configure(Database.fromEnvironment());
-    }
-
     public static void configure(Database db) {
         AuditoriaService auditoriaService = new AuditoriaService(db);
         AuthService authService = new AuthService(db);
@@ -120,7 +116,11 @@ public class Routes {
                     Role.PUBLICO
                 );
                 post("/{id}/produtos", produtoController::criar, Role.FEIRANTE);
-                get("/{id}/produtos/gestao", produtoController::listarParaGestao, Role.FEIRANTE);
+                get(
+                    "/{id}/produtos/gestao",
+                    produtoController::listarParaGestao,
+                    Role.FEIRANTE
+                );
                 put("/{id}", barracaController::atualizar, Role.FEIRANTE);
                 patch(
                     "/{id}/status",
@@ -149,7 +149,11 @@ public class Routes {
             path("/reservas", () -> {
                 get(reservaController::listar, Role.FEIRANTE, Role.ORGANIZADOR);
                 post(reservaController::criar, Role.PUBLICO);
-                get("/{id}/acompanhamento", reservaController::acompanhar, Role.PUBLICO);
+                get(
+                    "/{id}/acompanhamento",
+                    reservaController::acompanhar,
+                    Role.PUBLICO
+                );
                 get(
                     "/{id}",
                     reservaController::buscarPorId,
