@@ -1,0 +1,36 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: feira_comunitaria_uesb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: feira_uesb_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./src/main/resources/db/Script.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./src/main/resources/db/002_catalogo.sql:/docker-entrypoint-initdb.d/02-catalogo.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d feira_comunitaria_uesb"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "7070:7070"
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/feira_comunitaria_uesb
+      DB_USER: postgres
+      DB_PASSWORD: feira_uesb_dev_password
+      JWT_SECRET: feira-uesb-dev-jwt-secret-2026-chave-local
+
+volumes:
+  postgres_data:
