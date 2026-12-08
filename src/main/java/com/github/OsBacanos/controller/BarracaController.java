@@ -91,6 +91,14 @@ public class BarracaController {
         ctx.json(response);
     }
 
+    public void remover(Context ctx) {
+        String id = ctx.pathParam("id");
+
+        barracaService.removerBarraca(Ator.fromContext(ctx), id);
+
+        ctx.status(204);
+    }
+
     public void listarPorFeiranteId(Context ctx) {
         String feiranteId = ctx.pathParam("id");
 
