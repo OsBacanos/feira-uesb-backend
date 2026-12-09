@@ -99,6 +99,7 @@ public class Routes {
             path("/categorias", () -> {
                 get(categoriaController::listar, Role.PUBLICO);
                 post(categoriaController::criar, Role.ORGANIZADOR);
+                delete("/{id}", categoriaController::excluir, Role.ORGANIZADOR);
                 patch(
                     "/{id}",
                     categoriaController::atualizar,

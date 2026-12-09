@@ -53,6 +53,11 @@ public class CategoriaRepository {
             CategoriaRepository::mapear, nome, ativa == null ? null : ativa ? "ATIVA" : "INATIVA", id);
     }
 
+    public Optional<CategoriaDTO.Response> excluir(Connection db, UUID id) throws SQLException {
+        return Jdbc.buscar(db, "DELETE FROM feira_uesb.categoria WHERE categoria_id = ? RETURNING categoria_id, nome, ativa",
+            CategoriaRepository::mapear, id);
+    }
+
     private static CategoriaDTO.Response mapear(ResultSet linha) throws SQLException {
         return new CategoriaDTO.Response(linha.getString("categoria_id"), linha.getString("nome"), "ATIVA".equals(linha.getString("ativa")));
     }

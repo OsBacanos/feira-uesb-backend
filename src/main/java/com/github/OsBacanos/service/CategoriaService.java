@@ -23,6 +23,19 @@ public class CategoriaService {
         return db.consultar(conn -> repository.listar(conn, incluirInativas));
     }
 
+    public CategoriaDTO.Response excluirCategoria(Ator ator, String id) {
+        Ator.exigir(ator, Papel.ORGANIZADOR);
+        UUID categoria = id(id, "Categoria");
+        try {
+            return db.consultar(conn -> encontrado(repository.excluir(conn, categoria), "Categoria"));
+        } catch (Database.FalhaDePersistencia erro) {
+            if ("23503".equals(erro.sqlState())) {
+                throw new RegraDeNegocio(409, "A categoria está vinculada a barracas ou produtos.");
+            }
+            throw erro;
+        }
+    }
+
     public CategoriaDTO.Response criarCategoria(Ator ator, CategoriaDTO.CreateRequest request) {
         Ator.exigir(ator, Papel.ORGANIZADOR);
         String nome = texto(request.nome(), "Nome");

@@ -22,6 +22,10 @@ public class CategoriaController {
         ctx.json(response);
     }
 
+    public void excluir(Context ctx) {
+        ctx.json(categoriaService.excluirCategoria(Ator.fromContext(ctx), ctx.pathParam("id")));
+    }
+
     public void criar(Context ctx) {
         CategoriaDTO.CreateRequest request = ctx.bodyAsClass(
             CategoriaDTO.CreateRequest.class
